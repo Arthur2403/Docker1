@@ -1,0 +1,3 @@
+У bad-pid це sh -c "sleep 3600; echo done", у good-pid це sleep 3600
+bad-pid близько 3.3 с (з примусовим SIGKILL, код 137), good-pid близько 0.19 с.
+docker stop шле SIGTERM процесу з PID 1. Оболонка не пересилає цей сигнал дочірньому sleep і не завершується, тому Docker чекає таймаут і шле SIGKILL. У exec-формі програма сама є PID 1, отримує SIGTERM і завершується одразу. Тому в Dockerfile потрібно використовувати exec-форму CMD ["sleep", "3600"]
